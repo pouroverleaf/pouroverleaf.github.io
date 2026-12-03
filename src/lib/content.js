@@ -100,10 +100,10 @@ export const LAYERS = sorted(placeFiles)
   })
   .sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
 
-// gallery/*.{jpg,jpeg,png,webp,gif}: photos for the carousel, ordered by filename. alt = filename minus the number prefix.
-const galleryFiles = import.meta.glob('../content/gallery/*.{jpg,jpeg,png,webp,gif}', { query: '?url', import: 'default', eager: true });
-const thumbnails = import.meta.glob('../content/gallery/*.{jpg,jpeg,png,webp,gif}', { query: '?h=176&format=webp&as=img', import: 'default', eager: true });
-const previews = import.meta.glob('../content/gallery/*.{jpg,jpeg}', { query: '?w=1600&h=1200&fit=inside&format=webp', import: 'default', eager: true });
+// Camera exports vary in extension case. Match them for every gallery image size.
+const galleryFiles = import.meta.glob('../content/gallery/*.{[jJ][pP][gG],[jJ][pP][eE][gG],[pP][nN][gG],[wW][eE][bB][pP],[gG][iI][fF]}', { query: '?url', import: 'default', eager: true });
+const thumbnails = import.meta.glob('../content/gallery/*.{[jJ][pP][gG],[jJ][pP][eE][gG],[pP][nN][gG],[wW][eE][bB][pP],[gG][iI][fF]}', { query: '?h=176&format=webp&as=img', import: 'default', eager: true });
+const previews = import.meta.glob('../content/gallery/*.{[jJ][pP][gG],[jJ][pP][eE][gG]}', { query: '?w=1600&h=1200&fit=inside&format=webp', import: 'default', eager: true });
 export const GALLERY = sorted(galleryFiles).map(([path, src], i) => {
   const id = path.split('/').pop().replace(/\.[^.]+$/, '');
   return {
