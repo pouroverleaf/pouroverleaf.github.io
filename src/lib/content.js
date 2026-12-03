@@ -79,8 +79,7 @@ export const TEAM = sorted(teamFiles).map(([path, text], i) => {
 const coffeeFiles = import.meta.glob('../content/coffees/*.md', { query: '?raw', import: 'default', eager: true });
 export const COFFEE_PROFILES = sorted(coffeeFiles).map(([path, raw]) => {
   const { meta } = parseFront(raw);
-  if (meta.id !== slug(path)) throw new Error('Coffee ID must match filename: ' + path);
-  return meta;
+  return { ...meta, id: slug(path) };
 });
 export const COFFEES = COFFEE_PROFILES.filter(coffee => coffee.inventory !== 'false')
   .sort((a, b) => Number(a.order) - Number(b.order));
