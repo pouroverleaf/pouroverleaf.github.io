@@ -7,8 +7,8 @@ tags: tasting, coffee
 we brought every coffee we had. the tanat beans still needed a bit of rest. great turnout, great vibes, might move sessions to thursdays from now on. 
 
 most recipes were just:
-- 70g bloom -> 75g/75g
-- 100g bloom -> 100g/100g/100g/50g 
+- 70g bloom -> 75g/75g (~1:15 ratio for 15g of beans)
+- 100g bloom -> 100g/100g/100g/50g (same as above but 30g of beans)
 
 at 26-28 clicks C40 for non-decaf, 32 clicks for decaf.  
 
