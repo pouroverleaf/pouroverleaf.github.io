@@ -18,5 +18,5 @@ Each row represents the named area. Use a region row when the profile matches it
 | Kenya | Kenya |  | Country-level location | -0.023559 | 37.906193 | https://developers.google.com/public-data/docs/canonical/countries_csv |  |  |  |
 | Rwanda | Rwanda |  | Country-level location | -1.940278 | 29.873888 | https://developers.google.com/public-data/docs/canonical/countries_csv |  |  |  |
 | Panama | Panama |  | Country-level location | 8.537981 | -80.782127 | https://developers.google.com/public-data/docs/canonical/countries_csv |  |  |  |
-| Gesha Village Coffee Estate | Ethiopia |  | Bench Maji, Ethiopia · estate reference near the Bangi block | 6.538 | 35.487 | https://www.qualitylife.coffee/en/products/e67-ethiopia-gesha-village-bangi-gori-natural-22-016 | estate | gesha-village-151 |  |
+| Gesha Village Coffee Estate | Ethiopia |  | Bench Maji, Ethiopia · estate reference near the Bangi block | 6.538 | 35.487 | https://www.qualitylife.coffee/en/products/e67-ethiopia-gesha-village-bangi-gori-natural-22-016 | estate | gesha-village-151-natural |  |
 | Hacienda La Esmeralda | Panama |  | Palmira, Boquete district, Panama · mapped farm site | 8.73525 | -82.45967 | https://mapcarta.com/es/N6301769893 | estate |  |  |

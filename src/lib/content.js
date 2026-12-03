@@ -3,6 +3,8 @@ import homeMd from '../content/home.md?raw';
 import sessionMd from '../content/session.md?raw';
 import siteMd from '../content/site.md?raw';
 import eventsMd from '../content/events.md?raw';
+import coffeesMd from '../content/coffees.md?raw';
+import { parseCoffeeList } from './coffee-format';
 
 // `key: value` lines between --- fences. Values are strings.
 export function parseFront(raw) {
@@ -76,13 +78,8 @@ export const TEAM = sorted(teamFiles).map(([path, text], i) => {
   return { id: slug(path), name: meta.name, title: meta.title, color: meta.color, img: meta.img, spot: Number(meta.spot) || i + 1, bio: body.trim() };
 });
 
-const coffeeFiles = import.meta.glob('../content/coffees/*.md', { query: '?raw', import: 'default', eager: true });
-export const COFFEE_PROFILES = sorted(coffeeFiles).map(([path, raw]) => {
-  const { meta } = parseFront(raw);
-  return { ...meta, id: slug(path) };
-});
-export const COFFEES = COFFEE_PROFILES.filter(coffee => coffee.inventory !== 'false')
-  .sort((a, b) => Number(a.order) - Number(b.order));
+export const COFFEE_PROFILES = parseCoffeeList(coffeesMd);
+export const COFFEES = COFFEE_PROFILES.filter(coffee => coffee.inventory);
 
 // places/*.md: one globe layer per file with a table of points.
 const ORDER = ['farms', 'labs', 'cafes'];

@@ -7,10 +7,10 @@ I love a Kenyan coffee that tastes a bit like tomato. This week we had three was
 
 ## Coffee lineup
 
-### [Kamuchege Washed](../coffees/friedhats-kamuchege.md)
+### [Kamuchege Washed](../coffees.md#kamuchege-washed)
 
-### [Muthuaini Washed](../coffees/poma-muthuaini.md)
+### [Muthuaini Washed](../coffees.md#muthuaini-washed)
 
-### [Cassis](../coffees/dak-cassis.md)
+### [Cassis](../coffees.md#cassis)
 
 Rested two weeks from roast.
