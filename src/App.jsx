@@ -27,9 +27,9 @@ const WHEEL_STEP_PX = 32;
 const WHEEL_IDLE_MS = 180;
 const SWIPE_STEP_PX = 40;
 const PHOTO_REPEAT_PX = 96;
+const LOG_REPEAT_PX = 160;
 
-// Elements with class "scroll" (log body, about text) scroll natively when they overflow; wheel and
-// touch gestures that start inside one are left to the browser instead of moving panes or items.
+// Overflowing text panels handle vertical scrolling natively.
 const scrollerOf = (target) => {
   const el = target?.closest?.('.scroll');
   if (!el || el.scrollHeight <= el.clientHeight) return null;
@@ -87,11 +87,13 @@ export default function App() {
     };
 
     const gestureStep = (pane, target, x, y, horizontal) => {
+      if (pane === LOGS_PANE && horizontal) return stepLog;
+      if (scrollerOf(target)) return null;
       if (pane === GALLERY_PANE && (horizontal || target?.closest?.('.stage, .strip, .lightbox'))) return stepPhoto;
       if (pane === LOGS_PANE) {
         const distance = Math.hypot(x - LOG_WHEEL.cx * innerWidth, y - LOG_WHEEL.cy * innerHeight);
         const overWheel = innerWidth > NARROW && Math.abs(distance / innerHeight - LOG_WHEEL.radius) < 0.15;
-        if (horizontal || overWheel) return stepLog;
+        if (overWheel || target?.closest?.('.log-card')) return stepLog;
       }
       return stepPane;
     };
@@ -99,20 +101,20 @@ export default function App() {
     const moveGesture = (gesture, delta, firstStep) => {
       if (!delta || getPaneIndex() !== gesture.pane) return;
       const direction = Math.sign(delta);
-      const photos = gesture.step === stepPhoto;
-      if (photos && gesture.direction !== direction) {
+      const repeatPx = gesture.step === stepPhoto ? PHOTO_REPEAT_PX : gesture.step === stepLog ? LOG_REPEAT_PX : 0;
+      if (repeatPx && gesture.direction !== direction) {
         gesture.distance = 0;
         gesture.used = false;
       }
-      if (gesture.used && !photos) return;
+      if (gesture.used && !repeatPx) return;
       gesture.direction = direction;
       gesture.distance += delta;
-      const threshold = gesture.used ? PHOTO_REPEAT_PX : firstStep;
+      const threshold = gesture.used ? repeatPx : firstStep;
       const remaining = Math.abs(gesture.distance) - threshold;
       if (remaining < 0) return;
-      const steps = photos ? 1 + Math.floor(remaining / PHOTO_REPEAT_PX) : 1;
-      gesture.step(Math.sign(gesture.distance) * steps);
-      gesture.distance = direction * (remaining % PHOTO_REPEAT_PX);
+      const steps = repeatPx ? 1 + Math.floor(remaining / repeatPx) : 1;
+      gesture.step(direction * steps);
+      gesture.distance = repeatPx ? direction * (remaining % repeatPx) : 0;
       gesture.used = true;
     };
 
@@ -125,9 +127,8 @@ export default function App() {
       if (!delta) return;
       if (e.timeStamp - lastWheel > WHEEL_IDLE_MS) {
         const pane = getPaneIndex();
-        wheelGesture = scrollerOf(e.target) ? null : {
-          pane, step: gestureStep(pane, e.target, e.clientX, e.clientY, horizontal), distance: 0, used: false,
-        };
+        const step = gestureStep(pane, e.target, e.clientX, e.clientY, horizontal);
+        wheelGesture = step ? { pane, step, distance: 0, used: false } : null;
       }
       lastWheel = e.timeStamp;
       if (!wheelGesture) return;
@@ -198,7 +199,7 @@ export default function App() {
     let touch = null;
     const onTouchStart = (e) => {
       touch = null;
-      if (e.touches.length !== 1 || scrollerOf(e.target)) return;
+      if (e.touches.length !== 1) return;
       const { clientX: x, clientY: y } = e.touches[0];
       touch = { x, y, pane: getPaneIndex(), target: e.target, used: false, distance: 0, step: null };
     };
@@ -209,6 +210,7 @@ export default function App() {
         touch.horizontal = (touch.pane === LOGS_PANE || touch.pane === GALLERY_PANE) && Math.abs(dx) > Math.abs(dy);
         if (Math.abs(touch.horizontal ? dx : dy) < 8) return;
         touch.step = gestureStep(touch.pane, touch.target, touch.x, touch.y, touch.horizontal);
+        if (!touch.step) { touch = null; return; }
       }
       e.preventDefault();
       moveGesture(touch, touch.horizontal ? dx : dy, SWIPE_STEP_PX);

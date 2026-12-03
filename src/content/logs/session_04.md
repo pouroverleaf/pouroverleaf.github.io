@@ -12,6 +12,18 @@ most recipes were just:
 
 at 26-28 clicks C40 for non-decaf, 32 clicks for decaf.  
 
+## topics discussed: 
+- difficulties in branch prediction in C++ and why claude is not good enough
+- mangabench 
+- the permanent underclass
+- intro to C++
+- claudecubine gc
+- various reading recommendations (golden kamuy, muvluv, philosophy of mathematics (penelope maddy?), wittgenstein's tractatus)
+- various other topics
+- gastronomic adventures and michelin star restaurant techniques/food
+- duck breast technique, edinburgh farmer's market, the concept of duck tacos
+
+## some ideas on making coffee
 for coffee specifically, i wanna clarify some stuff about the process, since the science is pretty basic and we don't need to make it sound vague and pseudosciency about pour direction, number of spins, why you need to heat your water with a h100 cluster, and blah blah blah. at the end of the day, everything boils down to what you want to extract from the coffee, and how:
 - water: ions pull different compounds fron the beans, alkalinity counters acids, hardness pulls flavour
 - number of pours: affects concentration gradients, so that affects the speed of diffusion
@@ -25,15 +37,6 @@ for coffee specifically, i wanna clarify some stuff about the process, since the
 - grind freshness: whether aromatic compounds are oxidized away
 - brewer geometry: need to explore
 
-topics discussed: 
-- difficulties in branch prediction in C++
-- mangabench 
-- the permanent underclass
-- intro to C++ by omer
-- various reading recommendations (golden kamuy, muvluv, philosophy of mathematics (penelope maddy?), wittgenstein's tractatus)
-- various other topics
-- gastronomic adventures and michelin star restaurant techniques/food
-- duck breast technique, edinburgh farmer's market, the concept of duck tacos
 
 marnix distributed some SIG merch
 
