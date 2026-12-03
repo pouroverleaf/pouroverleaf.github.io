@@ -7,7 +7,7 @@
   display: grid;
   gap: 0.15vh;
   text-align: left;
-  transition: transform var(--item-time) var(--spring), opacity var(--item-time) ease, box-shadow 0.3s;
+  transition: box-shadow 0.3s;
   pointer-events: auto; /* .cards is click-through; faded cards are made inert in Roundtable.jsx */
 }
 .log-card .meta { font-family: var(--px); font-size: max(0.7rem, 1.5vh); letter-spacing: 0; color: var(--mute); text-shadow: none; display: flex; gap: 0.8em; }
