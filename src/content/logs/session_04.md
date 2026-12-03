@@ -13,11 +13,11 @@ most recipes were just:
 at 26-28 clicks C40 for non-decaf, 32 clicks for decaf.  
 
 ## topics discussed: 
-- difficulties in branch prediction in C++ and why claude is not good enough
+- difficulties in branch prediction in C++ FOR variable bit length (i think?) and why claude is not good enough
 - mangabench 
 - the permanent underclass
 - intro to C++
-- claudecubine gc
+- claudecubines and gptwinks
 - various reading recommendations (golden kamuy, muvluv, philosophy of mathematics (penelope maddy?), wittgenstein's tractatus)
 - various other topics
 - gastronomic adventures and michelin star restaurant techniques/food
@@ -36,7 +36,6 @@ for coffee specifically, i wanna clarify some stuff about the process, since the
 - filter: thickness and type affects permeation
 - grind freshness: whether aromatic compounds are oxidized away
 - brewer geometry: need to explore
-
 
 marnix distributed some SIG merch
 
