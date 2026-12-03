@@ -45,6 +45,7 @@ export const HOME = { lines: homeMd.trim().split('\n') };
 // session.md
 const sm = parseFront(sessionMd).meta;
 export const SESSION = {
+  notice: sm.notice,
   date: sm.date,
   time: sm.time,
   where: sm.where,

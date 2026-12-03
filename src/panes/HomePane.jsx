@@ -10,11 +10,13 @@ function Session({ s }) {
     <>
       <p className="box-head">next session <span className={`rel${s.live ? ' live' : ''}`}>{s.relative}</span></p>
       {s.title && <p className="session-title">{s.title}</p>}
-      <p>
-        <time dateTime={s.iso}>{s.label}</time>{s.time ? <>, {s.time}</> : null}, {s.where}.
-        {s.theme && <> Theme: {s.theme.toLowerCase()}.</>}
-        {s.note && <> {s.note}</>}
-      </p>
+      {s.iso && (
+        <p>
+          <time dateTime={s.iso}>{s.label}</time>{s.time ? <>, {s.time}</> : null}, {s.where}.
+          {s.theme && <> Theme: {s.theme.toLowerCase()}.</>}
+          {s.note && <> {s.note}</>}
+        </p>
+      )}
       {b.farm && (
         <p>
           Bean: {b.farm}{b.process || b.variety ? <> – {[b.process, b.variety].filter(Boolean).join(' ')}</> : null}

@@ -39,6 +39,8 @@ export function getNextSession() {
     kind: 'event', ...e, where: e.where || SESSION.where, ...describe(Date.parse(e.date) / dayMs, e.time, now),
   })).filter((e) => !e.ended).sort((a, b) => a.day - b.day || a.start - b.start);
 
+  if (SESSION.notice) return event ?? { kind: 'pending', relative: SESSION.notice };
+
   const monday = now.day - (new Date(now.day * dayMs).getUTCDay() + 6) % 7;
   const override = Date.parse(SESSION.date) / dayMs;
   for (let week = monday; ; week += 7) {
