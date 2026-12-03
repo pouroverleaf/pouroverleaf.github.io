@@ -1,0 +1,40 @@
+---
+title: Everything 
+date: 2026-12-03
+tags: tasting, coffee
+---
+
+we brought every coffee we had. the tanat beans still needed a bit of rest. great turnout, great vibes, might move sessions to thursdays from now on. 
+
+most recipes were just:
+- 70g bloom -> 75g/75g
+- 100g bloom -> 100g/100g/100g/50g 
+
+at 26-28 clicks C40 for non-decaf, 32 clicks for decaf.  
+
+for coffee specifically, i wanna clarify some stuff about the process, since the science is pretty basic and we don't need to make it sound vague and pseudosciency about pour direction, number of spins, why you need to heat your water with a h100 cluster, and blah blah blah. at the end of the day, everything boils down to what you want to extract from the coffee, and how:
+- water: ions pull different compounds fron the beans, alkalinity counters acids, hardness pulls flavour
+- number of pours: affects concentration gradients, so that affects the speed of diffusion
+- temperature: activation energy and how fast the compounds submerged moves
+- ratios: concentration and concentration gradients (more pours reset gradients)
+- grind size: surface area/volume ratio, how much you extract, drawdown time (fines will block filter)
+- dose: how much bean you add. self explanatory
+- agitation: drawdown time, concentration gradients
+- bloom: draws co2 out of the bean so it improves contact with water 
+- filter: thickness and type affects permeation
+- grind freshness: whether aromatic compounds are oxidized away
+- brewer geometry: need to explore
+
+topics discussed: 
+- difficulties in branch prediction in C++
+- mangabench 
+- the permanent underclass
+- intro to C++ by omer
+- various reading recommendations (golden kamuy, muvluv, philosophy of mathematics (penelope maddy?), wittgenstein's tractatus)
+- various other topics
+- gastronomic adventures and michelin star restaurant techniques/food
+- duck breast technique, edinburgh farmer's market, the concept of duck tacos
+
+marnix distributed some SIG merch
+
+[merry christmas! ꉂ(˵˃ ᗜ ˂˵)](https://open.spotify.com/track/1FaXJK2guxj7vVOzRk3f0c?si=80f7c6e6918e47d7)
