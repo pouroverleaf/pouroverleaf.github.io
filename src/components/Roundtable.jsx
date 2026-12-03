@@ -53,6 +53,7 @@ export default function Roundtable({ logs, logIndex, onSelectLog }) {
               left: `${100 * LOG_WHEEL.cx}vw`,
               top: `${100 * LOG_WHEEL.cy}vh`,
               transform: `translate(-50%, -50%) translate3d(${radius * Math.cos(angle)}vh, ${radius * Math.sin(angle)}vh, 0)`,
+              transition: 'box-shadow 0.3s',
               opacity,
               zIndex: 10 - Math.abs(slot),
             }}
