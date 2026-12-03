@@ -1,7 +1,6 @@
 ---
-title: Volume 0
-date: 2026-10-28
-author: Ryan, Beancent, Marnix
+title: and im back on my grind
+date: future
 tags: 
 ---
 
