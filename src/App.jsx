@@ -38,6 +38,9 @@ const scrollerOf = (target) => {
 
 export default function App() {
   const index = usePaneIndex();
+  // Leave unvisited panes empty. Keep them mounted after a visit for exit transitions and scroll position.
+  const [visited, setVisited] = useState(() => new Set([index]));
+  if (!visited.has(index)) setVisited(new Set([...visited, index]));
   const [tag, setTag] = useState(null);
   const [logIndex, setLogIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -238,7 +241,7 @@ export default function App() {
   const logNumber = N ? mod(logIndex, N) : 0;
   const pane = (i, child, extra = '') => (
     <section key={i} inert={i !== index} className={`pane pane-${PANES[i]} pane-motion ${paneClass(i, index)}${extra}`}>
-      {child}
+      {visited.has(i) && child}
     </section>
   );
 
@@ -246,7 +249,7 @@ export default function App() {
     <>
       <Percolation />
       {/* before the panes so they stack above it: the team photo stands in front of the globe */}
-      <GlobeStage index={index} points={points} selectedId={pin?.id ?? null} onSelect={setPin} />
+      <GlobeStage index={index} visited={visited.has(TEAM_PANE) || visited.has(MAP_PANE)} points={points} selectedId={pin?.id ?? null} onSelect={setPin} />
       {pane(0, <HomePane active={index === 0} />, ' scroll')} {/* scrolls on landscape phones only (style.css) */}
       {pane(1, <AboutPane />)}
       {pane(TEAM_PANE, <TeamPane active={index === TEAM_PANE} />)}

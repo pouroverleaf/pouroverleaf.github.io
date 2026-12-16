@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { PANES, goTo, usePaneIndex } from '../lib/panes';
 import { NARROW } from '../lib/layout';
 import { mountSpotify, toggleSpotify, useSpotifyPlaying } from '../lib/spotify';
@@ -8,26 +8,22 @@ export default function IndexBar() {
   const listPlaying = useSpotifyPlaying();
   const bar = useRef(null);
   const spotify = useRef(null);
-  const brand = useRef(null);
 
-  // Wide: put the left frame line as far past the wordmark as the logo is from the viewport edge.
-  // Narrow: the bar is a top row; publish its height so panes can lay out beneath it.
-  useEffect(() => {
+  // On narrow screens, lay out the panes below the measured top row before paint.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const place = () => {
       if (innerWidth <= NARROW) {
-        root.style.removeProperty('--gx');
         root.style.setProperty('--nav-h', `${bar.current.offsetHeight}px`);
         return;
       }
       root.style.removeProperty('--nav-h');
-      root.style.setProperty('--gx', '11rem');
     };
     const ro = new ResizeObserver(place);
     ro.observe(bar.current);
     addEventListener('resize', place);
     place();
-    return () => { ro.disconnect(); removeEventListener('resize', place); root.style.removeProperty('--gx'); root.style.removeProperty('--nav-h'); };
+    return () => { ro.disconnect(); removeEventListener('resize', place); root.style.removeProperty('--nav-h'); };
   }, []);
 
   // The club playlist under the sound toggle (wide screens only; see responsive.css).
@@ -35,7 +31,7 @@ export default function IndexBar() {
 
   return (
     <aside ref={bar} className="index">
-      <a ref={brand} className="brand" href="#home" onClick={(e) => { e.preventDefault(); goTo(0); }}>
+      <a className="brand" href="#home" onClick={(e) => { e.preventDefault(); goTo(0); }}>
         <img src="/img/Logo.png" alt="" width="28" height="28" />
         <span>pouroverleaf</span>
       </a>

@@ -1,8 +1,19 @@
-/* Pokémon Emerald (static/fonts/pokemon-emerald.ttf), used for the pixel-font role --px. */
 @font-face {
   font-family: "Pokemon Emerald";
-  src: url("/fonts/pokemon-emerald.ttf") format("truetype");
-  font-display: swap;
+  src: url("/fonts/pokemon-emerald.woff2") format("woff2");
+  font-display: optional;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: optional;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: optional;
 }
 
 :root {
@@ -29,7 +40,7 @@
   --spring: cubic-bezier(0.28, 0.15, 0.24, 1.18);
   --pane-time: 620ms;
   --item-time: 380ms;
-  --gx: 19rem; /* left frame line = index column edge; IndexBar.jsx overrides it to sit one edge-gap past the wordmark */
+  --gx: 11rem; /* left frame line = index column edge */
   --gr: 3rem;  /* right margin */
   --gy: 4.5rem; /* top/bottom frame lines */
   --mid: calc((var(--gx) + 100vw - var(--gr)) / 2); /* centre of the framed area, between the two frame lines */
